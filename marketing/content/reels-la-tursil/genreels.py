@@ -22,6 +22,11 @@ dict(slug='discount',h='لا تنزّل سعرك إذا قال «غالي».',s=
  d1='الخصم يعلّمه يفاصل.',d2='الوضوح يحفظ سعرك.',lt='بدل الخصم، جرّب:',
  L=[('قلّل النطاق','«شعار بدون دليل الهوية»'),('قسّم الدفع','«نص الحين، والباقي عند التسليم»'),('أضف قيمة','«جولة تعديل إضافية»')],
  good=[('me','فاتورة: 1,000 الحين، والباقي عند التسليم 📄','6:05'),('them','اتفقنا، حوّلت الدفعة الأولى ✅','6:20')],t1='سعرك ثابت.',t2='والعميل راضي.'),
+dict(slug='arbon',h='لا تاخذين العربون بدون فاتورة.',s='حتى لو العميلة تعرفك.',who='العميلة',
+ bad=[('me','وصلني العربون 300، موعدك ثابت 🤍','الأحد'),('them','بكنسل… العربون يرجع صح؟ 🙂','قبل الموعد بيوم')],
+ d1='عربون بدون شروط = نقاش.',d2='الفاتورة تحسمها.',lt='فاتورة العربون فيها 3 أشياء',
+ L=[('العربون والمتبقي','«عربون 300 · باقي 900»'),('تاريخ الموعد','«الخميس 18 ديسمبر · 4 العصر»'),('سياسة الإلغاء','«مكتوبة قبل ما تدفع»')],
+ good=[('me','فاتورة الحجز: عربون 300 + شروط الإلغاء 📄','الأحد'),('them','واضحة، ملتزمة بالموعد إن شاء الله 🤍','الأحد')],t1='عربون مكتوب.',t2='وحقك محفوظ.'),
 ]
 CSS='''@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;font-family:'Readex Pro',sans-serif;direction:rtl;background-size:cover;position:relative;overflow:hidden}
@@ -51,7 +56,9 @@ def chat(msgs,who,n,top=800):
     out+=f"<div class='b {side}'>{w}{txt}{t}</div>"
   return f"<div class=chat style='top:{top}px'>{out}</div>"
 plan={}
+ONLY=os.environ.get('ONLY')
 for r in R:
+  if ONLY and r['slug']!=ONLY: continue
   d=f"{OUT}/{r['slug']}";os.makedirs(d,exist_ok=True);fr=[]
   hd=f"<div class=h>{r['h']}<div class=s>{r['s']}</div></div>"
   for n in range(1,len(r['bad'])+1):
@@ -63,5 +70,5 @@ for r in R:
   fr.append(('d',page('bg_mint.png',chat(r['good'],r['who'],2,top=560)+f"<div class=tag><div class=t1>{r['t1']}</div><div class=t2>{r['t2']}</div></div>")))
   for name,h in fr: open(f"{d}/{name}.html",'w').write(h)
   plan[r['slug']]=[f for f,_ in fr]
-json.dump(plan,open(f'{W}/plan.json','w'))
+json.dump(plan,open(f'{W}/plan.json','w')) if not ONLY else None
 print(plan)
