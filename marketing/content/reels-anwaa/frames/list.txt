@@ -1,0 +1,13 @@
+file 'f0.png'
+duration 4.240
+file 'f1.png'
+duration 3.600
+file 'f2.png'
+duration 4.720
+file 'f3.png'
+duration 4.720
+file 'f4.png'
+duration 3.760
+file 'f5.png'
+duration 5.640
+file 'f5.png'
